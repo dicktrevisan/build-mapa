@@ -92,17 +92,88 @@ model Fazenda {
   updatedAt    DateTime    @updatedAt
 }
 
+// Compra de um plano pelo checkout (autoatendimento). Nasce PENDENTE quando a
+// cobranca e aberta no provedor; o aviso (webhook) do provedor confirma o pagamento
+// e so entao a conta e o plano sao criados (PagamentoService). A fazenda vem depois.
 model Pagamento {
   id String @id @default(auto()) @map("_id") @db.ObjectId
 
-  // O pagamento e do usuario (o plano e dele)
+  // O pagamento e do usuario (o plano e dele). Compra logada (Obter premium e Renovar):
+  // preenchido ja na compra. Compra pelo site: preenchido na confirmacao, quando a conta nasce.
   usuario   User?    @relation(fields: [usuarioId], references: [id])
   usuarioId String?  @db.ObjectId
-  dataPagamento DateTime @default(now())
-  validade DateTime
-  cpfPagador String
-  valor Float
-  
+  // Plano ja posto na conta (marca que esse passo da confirmacao ja foi feito)
+  planoAplicado Boolean @default(false)
+
+  plano    Planos
+  // MENSAL: 1 a 11 meses; ANUAL: 1 a 3 anos (12, 24 ou 36 meses)
+  periodo  PeriodoPlano
+  meses    Int
+
+  // Partes do valor (a tela de pagamento mostra cada uma):
+  // preco cheio dos meses (preco mensal x meses)
+  valorMeses     Float
+  // desconto anual aplicado (fracao: 0.16 = 16%): o do parametro x anos; 0 no mensal
+  descontoAnual  Float   @default(0)
+  // troca para um plano mais caro com prazo sobrando: diferenca por dia x dias restantes
+  planoAnterior  Planos?
+  diasRestantes  Int     @default(0)
+  valorDiferenca Float   @default(0)
+  // desconto do meio escolhido (Pix, boleto ou cartao), aplicado depois do anual
+  descontoMeio   Float   @default(0)
+  // valor cobrado: muda quando o cliente escolhe o meio
+  valor          Float
+
+  provedor  ProvedorPagamento
+  // Id da cobranca no provedor (Asaas: a cobranca do meio escolhido; Stripe: o PaymentIntent)
+  idExterno String?
+  status    StatusPagamento @default(PENDENTE)
+  // Meio da cobranca (Asaas: PIX, BOLETO ou CARTAO; Stripe: como ela informa, ex.: card)
+  meio      String?
+
+  // Quem compra: vira a conta, se o e-mail ainda nao tem uma (na compra logada, so a cobranca)
+  comprador Comprador
+  // Senha da conta nova, ja criptografada; vai para a conta na confirmacao e e apagada daqui
+  senha     String?
+
+  // Preenchidos na confirmacao
+  dataPagamento DateTime?
+  validade      DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Dados de quem compra no checkout: viram a conta, se o e-mail ainda nao tem uma
+type Comprador {
+  nome            String
+  email           String
+  documento       String
+  telefone        String
+  emailSecundario String?
+  endereco        Endereco
+}
+
+// Mensal: 1 a 11 meses. Anual: 1 a 3 anos, com o desconto do parametro plano.descontoAnual
+// vezes os anos (ex.: 8% em 1 ano, 16% em 2, 24% em 3)
+enum PeriodoPlano {
+  MENSAL
+  ANUAL
+}
+
+// Provedores de pagamento que o app sabe usar (o .env escolhe qual: PAGAMENTO_PROVEDOR;
+// sem ele, ASAAS). ASAAS: Pix e boleto dentro do app, cartao na pagina de cobranca do Asaas
+enum ProvedorPagamento {
+  ASAAS
+  STRIPE
+}
+
+// PENDENTE ate o aviso do provedor; FALHOU ainda pode virar PAGO (o cliente tenta de novo)
+enum StatusPagamento {
+  PENDENTE
+  PAGO
+  FALHOU
+  CANCELADO
 }
 
 type Endereco {
@@ -614,10 +685,14 @@ model Parametro {
   updatedAt DateTime          @updatedAt
 }
 
+// MODULO: plano minimo de cada modulo (chave modulo.<MODULO>; valor 1 Starter, 2 Plus, 3 Pro).
+// MASTER: parametros so do MASTER (ex.: valor por assinatura); o GERENTE nem le
 enum GrupoParametro {
   GERAL
   INDICADOR
   SERVIDOR
+  MODULO
+  MASTER
 }
 
 enum SentidoIndicador {

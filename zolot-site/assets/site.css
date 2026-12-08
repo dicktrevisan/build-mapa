@@ -1,0 +1,963 @@
+/* ==========================================================================
+   site.css - landing page estatica do zolot.
+
+   Os tokens do :root sao copia de apps/zz-frontend/src/base.css (repo zolot),
+   para a landing ter a mesma cara do app. Mudou o tema la, copie para ca.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* --- Raio de borda ------------------------------------------------------ */
+  --radius: 0.625rem;
+
+  /* --- Primitivos: verde leiteiro (cor principal) ------------------------- */
+  --primary-50: oklch(0.96 0.02 152);
+  --primary-100: oklch(0.92 0.035 152);
+  --primary-200: oklch(0.85 0.055 152);
+  --primary-300: oklch(0.73 0.075 152);
+  --primary-400: oklch(0.57 0.088 152);
+  --primary-500: oklch(0.42 0.09 152);
+  --primary-600: oklch(0.37 0.082 152);
+  --primary-700: oklch(0.32 0.072 152);
+  --primary-800: oklch(0.27 0.06 152);
+  --primary-900: oklch(0.23 0.048 152);
+  --primary-950: oklch(0.18 0.035 152);
+  --primary-contrast: oklch(0.985 0.012 95);
+
+  /* --- Primitivos: caramelo (cor de destaque) ----------------------------- */
+  --accent-50: oklch(0.98 0.02 75);
+  --accent-100: oklch(0.96 0.04 75);
+  --accent-200: oklch(0.93 0.07 75);
+  --accent-300: oklch(0.89 0.1 75);
+  --accent-400: oklch(0.86 0.12 75);
+  --accent-500: oklch(0.82 0.13 75);
+  --accent-600: oklch(0.74 0.14 72);
+  --accent-700: oklch(0.63 0.13 68);
+  --accent-800: oklch(0.52 0.11 65);
+  --accent-900: oklch(0.42 0.09 62);
+  --accent-950: oklch(0.3 0.07 60);
+  --accent-contrast: oklch(0.22 0.05 60);
+
+  /* --- Primitivos: superficies (creme quente) ----------------------------- */
+  --surface-0: oklch(1 0 0);
+  --surface-50: oklch(0.985 0.012 95);
+  --surface-100: oklch(0.96 0.016 95);
+  --surface-200: oklch(0.92 0.02 95);
+  --surface-300: oklch(0.88 0.02 95);
+
+  /* --- Semanticos --------------------------------------------------------- */
+  --background: var(--surface-50);
+  --foreground: oklch(0.22 0.03 145);
+  --card: var(--surface-0);
+  --card-foreground: oklch(0.22 0.03 145);
+  --muted: oklch(0.95 0.018 95);
+  --muted-foreground: oklch(0.5 0.025 145);
+  --border: var(--surface-300);
+
+  /* --- Fonte e sombras (mesmos valores do Tailwind usados no app) --------- */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.muted {
+  color: var(--muted-foreground);
+}
+
+/* ==========================================================================
+   Pecas reaproveitadas (mesmo desenho dos componentes do app)
+   ========================================================================== */
+
+/* Botao: igual ao p-button [rounded] do app */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent-500);
+  outline-offset: 2px;
+}
+
+.btn-lg {
+  height: 3rem;
+  padding: 0 1.75rem;
+  font-size: 1rem;
+}
+
+.btn-primary {
+  background: var(--primary-500);
+  color: var(--primary-contrast);
+}
+
+.btn-primary:hover {
+  background: var(--primary-600);
+}
+
+.btn-outline {
+  border-color: var(--primary-500);
+  color: var(--primary-500);
+}
+
+.btn-outline:hover {
+  background: var(--primary-50);
+}
+
+.btn-accent {
+  background: var(--accent-500);
+  color: var(--accent-contrast);
+}
+
+.btn-accent:hover {
+  background: var(--accent-600);
+}
+
+/* Botao vazado sobre o fundo verde */
+.btn-light {
+  border-color: color-mix(in oklch, var(--primary-contrast) 35%, transparent);
+  color: var(--primary-contrast);
+}
+
+.btn-light:hover {
+  background: color-mix(in oklch, var(--primary-contrast) 10%, transparent);
+}
+
+/* Selo caramelo (igual ao "Para produtores de leite" do welcome) */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--accent-500);
+  color: var(--accent-contrast);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge-soft {
+  background: color-mix(in oklch, var(--accent-500) 40%, transparent);
+}
+
+/* Quadradinho de icone (igual aos dos cards de plano) */
+.icon-tile {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius);
+  background: color-mix(in oklch, var(--primary-500) 10%, transparent);
+  color: var(--primary-500);
+}
+
+.card {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--card);
+  color: var(--card-foreground);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Brilhos de fundo: o caramelo do tema aquecendo o verde */
+.glow {
+  position: absolute;
+  border-radius: 999px;
+  background: var(--accent-500);
+  filter: blur(64px);
+  pointer-events: none;
+}
+
+.glow-1 {
+  top: -2.5rem;
+  left: -2.5rem;
+  width: 16rem;
+  height: 16rem;
+  opacity: 0.2;
+}
+
+.glow-2 {
+  right: -3rem;
+  bottom: -3rem;
+  width: 20rem;
+  height: 20rem;
+  opacity: 0.1;
+}
+
+/* ==========================================================================
+   Cabecalho
+   ========================================================================== */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklch, var(--background) 85%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 4rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--primary-500);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand .pi {
+  font-size: 1.5rem;
+}
+
+.nav {
+  display: flex;
+  gap: 1.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.nav a:hover {
+  color: var(--foreground);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   Secoes
+   ========================================================================== */
+
+.section {
+  padding: 5rem 0;
+}
+
+.section-alt {
+  background: var(--surface-100);
+}
+
+.section-head {
+  max-width: 42rem;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.section-head h2 {
+  margin-top: 1.25rem;
+  font-size: clamp(1.875rem, 4vw, 2.25rem);
+  font-weight: 700;
+}
+
+.section-head p {
+  margin-top: 1rem;
+  color: var(--muted-foreground);
+  font-size: 1.125rem;
+}
+
+/* --- Abertura (verde, como o welcome do app) ------------------------------ */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--primary-500);
+  color: var(--primary-contrast);
+}
+
+.hero .container {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+.hero h1 {
+  margin-top: 1.25rem;
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  font-weight: 700;
+}
+
+.hero h1 small {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--accent-400);
+  font-size: 0.55em;
+  font-weight: 600;
+}
+
+.hero-lead {
+  max-width: 36rem;
+  margin-top: 1.25rem;
+  color: color-mix(in oklch, var(--primary-contrast) 80%, transparent);
+  font-size: 1.125rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.hero-facts {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: start;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.fact {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.fact .icon-tile {
+  background: color-mix(in oklch, var(--primary-contrast) 10%, transparent);
+  color: var(--accent-500);
+}
+
+.fact strong {
+  display: block;
+  font-size: 0.9375rem;
+}
+
+.fact span {
+  color: color-mix(in oklch, var(--primary-contrast) 70%, transparent);
+  font-size: 0.75rem;
+}
+
+.hero-image {
+  overflow: hidden;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in oklch, var(--primary-contrast) 15%, transparent);
+  border-radius: calc(var(--radius) + 8px);
+  box-shadow: var(--shadow-2xl);
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- Sobre o curso -------------------------------------------------------- */
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.about h2 {
+  margin-top: 1.25rem;
+  font-size: clamp(1.875rem, 4vw, 2.25rem);
+  font-weight: 700;
+}
+
+.about-text p {
+  margin-top: 1rem;
+  color: var(--muted-foreground);
+  font-size: 1.0625rem;
+}
+
+.video {
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--primary-900);
+  box-shadow: var(--shadow-2xl);
+}
+
+.video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.objective {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-top: 3rem;
+  border-color: color-mix(in oklch, var(--primary-500) 40%, transparent);
+  background: color-mix(in oklch, var(--primary-500) 5%, var(--card));
+}
+
+.objective h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.objective p {
+  margin-top: 0.25rem;
+  color: var(--muted-foreground);
+}
+
+/* --- Modulos -------------------------------------------------------------- */
+
+.modules {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.module {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.module .icon-tile {
+  width: 3rem;
+  height: 3rem;
+  background: var(--primary-500);
+  color: var(--primary-contrast);
+  font-weight: 700;
+}
+
+.module-label {
+  color: var(--accent-800);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.module h3 {
+  margin-top: 0.125rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.module p {
+  margin-top: 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+/* --- Bonus ---------------------------------------------------------------- */
+
+.bonus {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 3rem;
+  align-items: center;
+  padding: 3rem;
+  border-color: var(--accent-300);
+  background: var(--accent-50);
+}
+
+.bonus h2 {
+  margin-top: 1.25rem;
+  font-size: clamp(1.75rem, 3.5vw, 2.125rem);
+  font-weight: 700;
+}
+
+.bonus-lead {
+  margin-top: 1rem;
+  color: var(--muted-foreground);
+  font-size: 1.125rem;
+}
+
+.bonus-cta {
+  margin-top: 2rem;
+}
+
+.bonus-cta p {
+  margin-bottom: 0.75rem;
+  color: var(--accent-900);
+  font-weight: 600;
+}
+
+.bonus-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.bonus-items .card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.bonus-items h3 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* --- Detalhes ------------------------------------------------------------- */
+
+.specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.spec {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.spec small {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.spec strong {
+  display: block;
+  font-weight: 600;
+}
+
+.payments {
+  margin-top: 1rem;
+}
+
+.payments h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.payments h3 .pi {
+  color: var(--primary-500);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.chip {
+  padding: 0.375rem 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--background);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+/* --- Professor ------------------------------------------------------------ */
+
+.teacher {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  gap: 2.5rem;
+  align-items: start;
+  padding: 2.5rem;
+}
+
+/* A capa tem o rosto no lado direito: o zoom recorta so o rosto no circulo */
+.teacher-photo {
+  overflow: hidden;
+  width: 13rem;
+  height: 13rem;
+  border: 4px solid var(--card);
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px var(--primary-500);
+}
+
+.teacher-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.7);
+  transform-origin: 89% 26%;
+}
+
+.teacher h3 {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.teacher-since {
+  margin-top: 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.teacher-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.teacher-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.teacher-list .pi {
+  margin-top: 0.25rem;
+  color: var(--primary-500);
+}
+
+.teacher-summary {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+}
+
+.teacher-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+/* --- Garantia e duvidas --------------------------------------------------- */
+
+.help {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.guarantee .icon-tile {
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 1.5rem;
+}
+
+.guarantee h3 {
+  margin-top: 1.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.guarantee-sub {
+  margin-top: 0.25rem;
+  color: var(--primary-500);
+  font-weight: 600;
+}
+
+.guarantee-text {
+  margin-top: 1rem;
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+}
+
+.faq {
+  padding: 0.5rem 1.5rem;
+}
+
+.faq details {
+  border-bottom: 1px solid var(--border);
+}
+
+.faq details:last-child {
+  border-bottom: 0;
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.125rem 0;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary .pi {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  transition: transform 0.2s;
+}
+
+.faq details[open] summary .pi {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  padding-bottom: 1.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.9375rem;
+}
+
+.faq-answer p + p {
+  margin-top: 0.75rem;
+}
+
+.faq-answer a {
+  color: var(--primary-500);
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+/* --- Chamada final -------------------------------------------------------- */
+
+.closing {
+  position: relative;
+  overflow: hidden;
+  background: var(--primary-500);
+  color: var(--primary-contrast);
+  text-align: center;
+}
+
+.closing .container {
+  position: relative;
+  max-width: 48rem;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+.closing h2 {
+  margin-top: 1.25rem;
+  font-size: clamp(1.875rem, 4vw, 2.5rem);
+  font-weight: 700;
+}
+
+.closing .hero-actions {
+  justify-content: center;
+}
+
+/* --- Rodape --------------------------------------------------------------- */
+
+.footer {
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.footer-copy {
+  margin-top: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.footer-links a:hover {
+  color: var(--primary-500);
+}
+
+/* ==========================================================================
+   Telas menores
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .nav {
+    display: none;
+  }
+
+  .hero .container,
+  .about,
+  .bonus,
+  .help {
+    grid-template-columns: 1fr;
+  }
+
+  .hero .container {
+    padding-top: 3rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .hero-image {
+    max-width: 28rem;
+  }
+
+  .specs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .section {
+    padding: 3.5rem 0;
+  }
+
+  .hero-facts,
+  .bonus-items,
+  .specs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bonus,
+  .teacher {
+    padding: 1.5rem;
+  }
+
+  .teacher {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .teacher-list li {
+    text-align: left;
+  }
+
+  .teacher-social {
+    justify-content: center;
+  }
+
+  .module {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .header .brand span {
+    display: none;
+  }
+
+  .header-actions .btn {
+    height: 2.25rem;
+    padding: 0 0.875rem;
+    font-size: 0.8125rem;
+  }
+
+  .header-actions .btn .pi {
+    display: none;
+  }
+
+  .bonus-items,
+  .specs {
+    grid-template-columns: 1fr;
+  }
+
+  .teacher-photo {
+    width: 10rem;
+    height: 10rem;
+  }
+}
