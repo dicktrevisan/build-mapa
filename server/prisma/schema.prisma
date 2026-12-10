@@ -418,6 +418,7 @@ model RegistroMensal {
   ano              Int
   mes              Int
   litrosProduzidos Float   @default(0)
+  litrosVendidos   Float   @default(0)
   precoLeiteLitro  Float   @default(0)
   vacasLactacao    Int     @default(0)
   vacasSecas       Int     @default(0)
