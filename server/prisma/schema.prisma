@@ -13,6 +13,9 @@ model User {
   nome            String
   email           String    @unique
   password        String
+  // Identificador do unico link de criar senha que ainda vale (Esqueceu a senha? ou conta
+  // criada pelo painel). Some ao usar o link e ao entrar com a senha; um link novo troca o antigo
+  linkSenha       String?
   senhaProvisoria String?
   documento       String
   endereco        Endereco?
