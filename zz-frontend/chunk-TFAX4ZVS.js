@@ -1,0 +1,1 @@
+import{G as a,aa as o}from"./chunk-7OIDTY64.js";var e=class r{compra=o(null);formulario=o(null);orcamento=o(null);static \u0275fac=function(m){return new(m||r)};static \u0275prov=a({token:r,factory:r.\u0275fac,providedIn:"root"})};export{e as a};

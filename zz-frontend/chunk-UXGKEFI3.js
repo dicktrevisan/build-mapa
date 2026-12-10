@@ -1,0 +1,1 @@
+import{G as o,aa as t}from"./chunk-7OIDTY64.js";var n=class e{tokenConvite=t("");convite=t(null);zerarSignals(){this.tokenConvite.set(""),this.convite.set(null)}static \u0275fac=function(i){return new(i||e)};static \u0275prov=o({token:e,factory:e.\u0275fac,providedIn:"root"})};export{n as a};

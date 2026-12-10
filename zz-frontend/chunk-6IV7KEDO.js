@@ -1,0 +1,1 @@
+import"./chunk-DAQOROHW.js";var t=[{path:"",loadComponent:()=>import("./chunk-4TRWVQIQ.js").then(o=>o.AdminComponent),children:[{path:"",redirectTo:"contas",pathMatch:"full"},{path:"contas",loadComponent:()=>import("./chunk-Q6ONVPF7.js").then(o=>o.ContasComponent)}]}];export{t as adminRoutes};

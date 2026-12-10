@@ -1,0 +1,1 @@
+import{G as s,aa as a}from"./chunk-7OIDTY64.js";var o=class e{fazendas=a([]);usuarios=a([]);mostrarNovaFazenda=a(!1);zerarSignals(){this.fazendas.set([]),this.usuarios.set([]),this.mostrarNovaFazenda.set(!1)}static \u0275fac=function(r){return new(r||e)};static \u0275prov=s({token:e,factory:e.\u0275fac,providedIn:"root"})};export{o as a};

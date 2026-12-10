@@ -1,0 +1,1 @@
+import{Ua as t}from"./chunk-7OIDTY64.js";var a=/^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/;function o(n){let e=(n??"").trim().toLowerCase();return e.length<=254&&a.test(e)}var i=class n{transform(e){return o(e)}static \u0275fac=function(r){return new(r||n)};static \u0275pipe=t({name:"emailValido",type:n,pure:!0})};export{o as a,i as b};
