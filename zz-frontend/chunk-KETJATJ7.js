@@ -1,0 +1,1 @@
+import{G as i,aa as n}from"./chunk-7OIDTY64.js";var s=class e{codigo=n(null);mensagem=n("");registrar(o,t){this.codigo.set(o),this.mensagem.set(t)}zerarSignals(){this.codigo.set(null),this.mensagem.set("")}static \u0275fac=function(t){return new(t||e)};static \u0275prov=i({token:e,factory:e.\u0275fac,providedIn:"root"})};export{s as a};
