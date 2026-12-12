@@ -1,0 +1,1 @@
+var e=class{ordem;ordemDecrescente};function s(t){let r=Array.from(String(t.descricao??"").trim().toLowerCase().replace(/[\\/:*?"<>|\u0000-\u001f]/g,"").replace(/ /g,"_")).slice(0,12).join(""),o=new Date(t.createdAt).getTime(),a=t.notaFiscalPath??"",n=a.includes(".")?a.slice(a.lastIndexOf(".")+1):"pdf";return`${r}nf${o}.${n}`}export{e as a,s as b};

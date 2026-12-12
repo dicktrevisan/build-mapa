@@ -420,9 +420,10 @@ model RegistroMensal {
   litrosProduzidos Float   @default(0)
   litrosVendidos   Float   @default(0)
   precoLeiteLitro  Float   @default(0)
-  vacasLactacao    Int     @default(0)
-  vacasSecas       Int     @default(0)
-  recria           Int     @default(0)
+  // Animais como digitados (ex.: 10,7); o arredondamento e so na exibicao
+  vacasLactacao    Float   @default(0)
+  vacasSecas       Float   @default(0)
+  recria           Float   @default(0)
   observacoes      String?
   fazenda          Fazenda @relation(fields: [fazendaId], references: [id])
   fazendaId        String  @db.ObjectId
