@@ -419,6 +419,8 @@ model RegistroMensal {
   mes              Int
   litrosProduzidos Float   @default(0)
   litrosVendidos   Float   @default(0)
+  // Extrato seco total do leite (%); os kg saem da % aplicada aos litros vendidos (na tela)
+  extratoSecoTotal Float   @default(0)
   precoLeiteLitro  Float   @default(0)
   // Animais como digitados (ex.: 10,7); o arredondamento e so na exibicao
   vacasLactacao    Float   @default(0)
