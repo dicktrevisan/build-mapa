@@ -1,0 +1,1 @@
+import{a}from"./chunk-4CGSVH5Z.js";import{d as o}from"./chunk-TNUL4ZGW.js";import{L as e}from"./chunk-7OIDTY64.js";var p=()=>{let r=e(a),t=e(o);return r.ehGestor()?!0:t.createUrlTree(["/app"])},u=()=>{let r=e(a),t=e(o);return r.papel()==="MASTER"?!0:t.createUrlTree(["/app"])},d=()=>{let r=e(a),t=e(o);return r.ehAdmin()?!0:t.createUrlTree(["/app"])};export{p as a,u as b,d as c};
