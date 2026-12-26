@@ -1,0 +1,1 @@
+var t={app:"https://app.zolot.com.br",planos:"https://app.zolot.com.br/pricing",comprarCurso:"https://pay.hotmart.com/K103116067O",atendimentoHotmart:"https://atendimento.hotmart.com.br/hc/pt-br",instagram:"https://www.instagram.com/juliandro_ostapechen",youtube:"https://www.youtube.com/@conversacomleite"};export{t as a};
